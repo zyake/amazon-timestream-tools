@@ -105,7 +105,10 @@ def backup(backup_path, root_token, src_host, bucket_name=None, full=False, skip
         bucket_backup_command.extend(['--org', src_org])
     try:
         subprocess.run(bucket_backup_command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True, check=True)
-    except CalledProcessError:
+    except CalledProcessError as e:
+        print(e.output)
+        print(e.stdout)
+        print(e.stderr)
         raise RuntimeError("Backup CLI command failed")
     duration = time.time() - start_time
     log_performance_metrics("backup", start_time, duration)
